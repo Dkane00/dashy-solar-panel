@@ -2,6 +2,10 @@
 
 Adds a **Solar** card to a Dashy dashboard: a live sun photo, solar numbers, HF and VHF band conditions, and a 24-hour graph with the MUF going up and an estimated LUF going down.
 
+![The Solar card: a red photo of the sun, solar numbers, HF and VHF band conditions, and a 24-hour graph of MUF and LUF](docs/solar-card.png)
+
+*An example from December 28, 2026, on a dark custom theme. The card takes its colors from your own Dashy theme, so yours may look a little different.*
+
 ## What you need
 
 - A Linux computer where **Dashy already runs in Docker**. The script does not install Dashy or Docker.
