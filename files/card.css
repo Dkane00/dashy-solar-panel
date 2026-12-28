@@ -1,0 +1,97 @@
+/* Solar panel for Dashy. Loaded by card.js. Works with any Dashy theme:
+   colors come from the Modern Glass theme when it is there, otherwise from Dashy's own theme colors. */
+#odin-solar {
+  --os-text: var(--om-text, var(--widget-text-color, var(--primary, #e4eaf2)));
+  --os-muted: var(--om-muted, color-mix(in srgb, var(--os-text) 72%, transparent));
+  --os-line: var(--om-line, color-mix(in srgb, var(--os-text) 18%, transparent));
+  --os-hover: var(--om-hover, color-mix(in srgb, var(--os-text) 12%, transparent));
+  --os-accent: var(--om-accent, var(--primary, #4fc3c7));
+  --os-font: var(--om-font, var(--font-body, inherit));
+  --os-good: #4fd08c; --os-fair: #f2c94c; --os-bad: #ff7b7b;
+  --m0: #3f66a8; --m1: #2f93b8; --m2: #41b88d; --m3: #a9d158; --m4: #fae678;
+}
+/* card.js adds this class when the theme has dark text on a light card */
+#odin-solar.os-light {
+  --os-good: #0f7a43; --os-fair: #8a5a00; --os-bad: #c22f2f;
+  --m0: #86aede; --m1: #3a98c0; --m2: #1c8a68; --m3: #5f6200; --m4: #743600;
+}
+.html-widget:has(#odin-solar) { container-type: inline-size; }
+#odin-solar { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; align-items: center; min-height: 20rem; color: var(--os-text); font-family: var(--os-font); font-size: .85rem; text-align: left; }
+#odin-solar .os-sun { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+#odin-solar .os-photo { display: block; width: 13rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 34px rgba(255,90,40,.28); transition: box-shadow .16s; }
+#odin-solar .os-photo:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px var(--os-accent), 0 0 34px rgba(255,90,40,.4); }
+#odin-solar .os-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.23); }
+#odin-solar .os-photo.os-visible img { transform: scale(1.05); }
+#odin-solar .os-switch { display: flex; gap: .15rem; padding: .2rem; border-radius: 999px; background: var(--os-hover); }
+#odin-solar .os-switch button { margin: 0; padding: .3rem .7rem; border: 0; border-radius: 999px; background: transparent; color: var(--os-muted); font: inherit; font-size: .78rem; cursor: pointer; }
+#odin-solar .os-switch button:hover { color: var(--os-text); }
+#odin-solar .os-switch button[aria-pressed='true'] { background: var(--os-accent); color: var(--background, #0d1b1c); font-weight: 600; }
+#odin-solar .os-switch button:focus-visible { outline: 2px solid var(--os-accent); outline-offset: 2px; }
+#odin-solar .os-note { color: var(--os-muted); font-size: .75rem; }
+#odin-solar .os-data { display: grid; gap: 1rem; min-width: 0; }
+#odin-solar .os-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem 1rem; }
+#odin-solar .os-stat { display: flex; flex-direction: column; min-width: 0; }
+#odin-solar .os-name { color: var(--os-muted); font-size: .75rem; }
+#odin-solar .os-value { font-size: 1.2rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#odin-solar .os-value small { font-size: .7rem; font-weight: 400; color: var(--os-muted); }
+#odin-solar .os-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; padding-top: .8rem; border-top: 1px solid var(--os-line); }
+#odin-solar .os-table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+#odin-solar .os-table :is(th, td) { padding: .16rem 0; text-align: left; white-space: nowrap; }
+#odin-solar .os-table th { color: var(--os-muted); font-weight: 500; font-size: .75rem; }
+#odin-solar .os-table td + td { font-weight: 600; }
+#odin-solar .os-foot { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; color: var(--os-muted); font-size: .75rem; }
+#odin-solar .os-foot a, #odin-solar a.os-foot { color: var(--os-accent); }
+#odin-solar .os-old { color: var(--os-fair); font-weight: 600; }
+@container (max-width: 640px) {
+  #odin-solar { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.1rem; }
+  #odin-solar .os-photo { width: 9.5rem; }
+  #odin-solar .os-switch button { padding: .3rem .5rem; }
+  #odin-solar .os-stats { gap: .7rem .6rem; }
+  #odin-solar .os-value { font-size: 1.05rem; }
+  #odin-solar .os-tables { gap: 1rem; }
+  #odin-solar .os-table { font-size: .78rem; }
+}
+@container (max-width: 500px) {
+  #odin-solar { grid-template-columns: minmax(0, 1fr); }
+  #odin-solar .os-photo { width: 13rem; }
+}
+@container (max-width: 420px) {
+  #odin-solar .os-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #odin-solar .os-tables { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+}
+
+#odin-solar .os-muf { min-width: 0; }
+#odin-solar .os-muf-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; margin-bottom: .4rem; font-size: .75rem; color: var(--os-muted); }
+#odin-solar .os-muf-read b { color: var(--os-text); font-size: .85rem; font-variant-numeric: tabular-nums; }
+#odin-solar .os-bars { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); height: 2.6rem; border-bottom: 1px solid var(--os-line); border-radius: 4px 4px 0 0; }
+#odin-solar .os-bars:focus-visible { outline: 2px solid var(--os-accent); outline-offset: 3px; }
+#odin-solar .os-bar { display: flex; align-items: flex-end; padding: 0 1px; border-radius: 3px 3px 0 0; }
+#odin-solar .os-bar.on { background: var(--os-hover); }
+#odin-solar .os-bar i { display: block; width: 100%; border-radius: 3px 3px 0 0; }
+#odin-solar .os-bar i.none { height: 3px; background: var(--os-line); }
+#odin-solar .os-bar i.low { opacity: .45; }
+#odin-solar .os-muf i.m0 { background: var(--m0); } #odin-solar .os-muf i.m1 { background: var(--m1); } #odin-solar .os-muf i.m2 { background: var(--m2); }
+#odin-solar .os-muf i.m3 { background: var(--m3); } #odin-solar .os-muf i.m4 { background: var(--m4); }
+#odin-solar .os-bars { --up: 3.4rem; position: relative; height: auto; border-bottom: 0; }
+#odin-solar .os-bars::after { content: ''; position: absolute; left: 0; right: 0; top: var(--up); height: 1px; background: var(--os-muted); pointer-events: none; }
+#odin-solar .os-bar { display: grid; grid-template-rows: var(--up) calc(var(--up) * var(--down, .43)); border-radius: 3px; }
+#odin-solar .os-bar i { grid-row: 1; align-self: end; }
+#odin-solar .os-bar u { grid-row: 2; align-self: start; display: block; margin-top: 1px; border-radius: 0 0 3px 3px; text-decoration: none; }
+#odin-solar .os-bar u.m0 { background: var(--m0); }
+#odin-solar .os-bar u.m1 { background: var(--m1); }
+#odin-solar .os-bar u.m2 { background: var(--m2); }
+#odin-solar .os-bar u.m3 { background: var(--m3); }
+#odin-solar .os-bar u.m4 { background: var(--m4); }
+#odin-solar .os-axis { margin-top: .15rem; }
+#odin-solar .os-muf-read { flex: 1 0 100%; }
+@media (max-width: 860px) { #odin-solar .os-muf-read { min-height: 3lh; } }
+#odin-solar .os-axis { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); height: 1rem; font-size: .68rem; color: var(--os-muted); text-align: center; }
+#odin-solar .os-axis span { display: flex; justify-content: center; white-space: nowrap; }
+#odin-solar .os-key { display: flex; flex-wrap: wrap; gap: .1rem .9rem; margin-top: .25rem; font-size: .72rem; color: var(--os-muted); }
+#odin-solar .os-key > span { display: inline-flex; align-items: center; gap: .35rem; }
+#odin-solar .os-key i { width: .65rem; height: .65rem; border-radius: 2px; }
+#odin-solar .os-stats .os-none { color: var(--os-muted); font-size: .85rem; font-weight: 500; }
+/* Meaning colors last, so nothing overrides them */
+#odin-solar :is(.good, .good small) { color: var(--os-good); }
+#odin-solar :is(.fair, .fair small) { color: var(--os-fair); }
+#odin-solar :is(.bad, .bad small) { color: var(--os-bad); }
